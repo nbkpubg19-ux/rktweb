@@ -1,0 +1,640 @@
+/* ==========================================================================
+   R.K. Tech Ceramic Lab — responsive layer
+   Loaded AFTER assets/css/styles.css. Every rule lives inside a
+   max-width media query, so the >=1025px desktop design is untouched.
+   Breakpoints: tablet <=1024px (recompose splits, fewer columns),
+   mobile <=640px (single column, full-width actions),
+   small phones <=480px (type and spacing scale-down).
+   ========================================================================== */
+
+/* ---------- Tablet: <=1024px ---------- */
+@media (max-width: 1024px) {
+  /* Overflow guards for fixed-width panels and cards */
+  [class*="panel"],
+  [class*="card"],
+  .cta-panel,
+  .spec-table,
+  #co-shrinkage figure {
+    max-width: 100%;
+  }
+
+  /* Hero: copy first, product visual below it, capped and centred */
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+    padding-top: 3rem;
+  }
+
+  .hero__copy {
+    max-width: 680px;
+  }
+
+  .hero__media {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+    padding: 0 0 38px 24px;
+  }
+
+  /* Stats: 4 across becomes a 2 x 2 grid */
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Section heads: title over lead instead of side by side */
+  .section-head--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-head--split .lead {
+    margin-top: 14px;
+    max-width: 62ch;
+  }
+
+  /* Generic card grids: three across becomes two across */
+  [class*="-grid"],
+  [class*="__grid"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Split layouts (product/co-shrinkage/lab) stack in reading order */
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split [class*="__media"],
+  .split [class*="__visual"],
+  .split figure {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  /* About: copy over visual */
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-grid img {
+    max-width: 640px;
+  }
+
+  /* Co-shrinkage comparison boxes stay readable under the copy */
+  .co-compare {
+    max-width: 640px;
+  }
+
+  #co-shrinkage figure div {
+    max-width: 100%;
+  }
+
+  /* CTA panel breathing room shrinks with the canvas */
+  .cta-panel {
+    padding: 40px 32px;
+  }
+
+  /* Grid and flex children must never force a page-wide overflow */
+  .split > *,
+  .about-grid > *,
+  [class*="__grid"] > *,
+  [class*="-grid"] > *,
+  .hero__inner > *,
+  .stats > * {
+    min-width: 0;
+  }
+
+  /* Spec table cells tighten so the two columns still fit a tablet */
+  .spec-table {
+    width: 100%;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 14px 16px;
+  }
+
+  /* ===== Mobile navigation: show hamburger, hide inline nav ===== */
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    left: 0;
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    background: rgba(250, 248, 244, 0.98);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 36px -34px rgba(20, 21, 31, 0.65);
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+  }
+
+  .nav-open .nav {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0 0;
+  }
+
+  .nav__link {
+    display: block;
+    padding: 14px 16px;
+    font-size: 15px;
+    border-radius: 8px;
+    color: var(--ink);
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+
+  .nav__link:hover,
+  .nav__link[aria-current="true"] {
+    background: rgba(46, 48, 146, 0.08);
+    color: var(--indigo);
+  }
+
+  .nav__cta {
+    margin-top: 12px;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Any split layout (product / co-shrinkage / lab) stacks, whatever its exact class name */
+  [class*="split"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [class*="split"] > figure,
+  [class*="split"] [class*="__media"],
+  [class*="split"] [class*="__visual"] {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .about-grid img {
+    margin-inline: auto;
+  }
+
+  /* Stats stay flush to the container edges in the 2 x 2 arrangement */
+  .stat:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .stat:nth-child(even) {
+    padding-right: 0;
+  }
+
+  /* Floating chips must not clip against the hero edge on tablet */
+  .float-chip--temp,
+  .float-chip--lab {
+    right: 8px;
+  }
+
+  /* Media and panels never exceed the canvas */
+  figure,
+  iframe,
+  video {
+    max-width: 100%;
+  }
+
+  /* CTA actions wrap instead of squeezing on tablet */
+  .cta-panel [class*="actions"] {
+    flex-wrap: wrap;
+  }
+
+  /* Footer: two columns on grid footers, wrapping rows on flex footers */
+  .footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-wrap: wrap;
+  }
+
+  .footer__bottom {
+    flex-wrap: wrap;
+  }
+}
+
+/* Tablet portrait only: a 3-card defect row finishes as a full-width card */
+@media (max-width: 1024px) and (min-width: 641px) {
+  .defect-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Mobile: <=640px ---------- */
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .section {
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+  }
+
+  /* Type scales down instead of shrinking the whole canvas */
+  .hero h1 {
+    font-size: clamp(2.3rem, 10vw, 2.75rem);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .lead {
+    font-size: 1.02rem;
+  }
+
+  .eyebrow {
+    flex-wrap: wrap;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+
+  /* Hero stacks tightly; actions become full-width tap targets */
+  .hero__inner {
+    gap: 2.25rem;
+    padding-top: 2.75rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .hero__points {
+    gap: 8px 16px;
+    font-size: 12px;
+  }
+
+  .hero__media {
+    max-width: 100%;
+    padding: 0 0 34px 14px;
+  }
+
+  .float-chip {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .float-chip--temp {
+    top: 14px;
+    right: 8px;
+  }
+
+  .float-chip--lab {
+    right: 8px;
+  }
+
+  .plate-inset {
+    width: 44%;
+    min-width: 128px;
+    padding: 9px;
+  }
+
+  /* Card grids go single column (stats and footer keep two columns) */
+  [class*="-grid"],
+  [class*="__grid"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .defect-card,
+  .benefit-card,
+  .customer-card,
+  .face-card {
+    padding: 22px;
+  }
+
+  .problem-callout {
+    padding: 18px;
+  }
+
+  /* Action rows wrap instead of overflowing; CTA buttons go full width */
+  [class*="actions"] {
+    flex-wrap: wrap;
+  }
+
+  .cta-panel {
+    padding: 28px 22px;
+  }
+
+  [class*="cta"] .btn {
+    max-width: 100%;
+  }
+
+  .cta-panel [class*="actions"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-panel [class*="actions"] .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* Long button labels wrap inside their full-width tap target instead of overflowing */
+  .btn {
+    white-space: normal;
+    text-align: center;
+    min-height: 48px;
+    padding-block: 14px;
+  }
+
+  /* Search input at 16px stops mobile browsers zooming on focus */
+  .customer-search input {
+    font-size: 16px;
+  }
+
+  /* Form inputs meet tap target and prevent zoom */
+  input,
+  select,
+  textarea {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  textarea {
+    min-height: 120px;
+  }
+
+  /* Co-shrinkage cards tighten */
+  .co-compare__card {
+    padding: 18px;
+  }
+
+  /* Spec table: smaller cells, text wraps inside its columns */
+  .spec-table th,
+  .spec-table td {
+    padding: 12px 14px;
+    font-size: 13.5px;
+    overflow-wrap: anywhere;
+  }
+
+  /* FAQ questions stay comfortable to tap and read */
+  #faq summary {
+    font-size: 16px;
+    line-height: 1.45;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Lab cards/panels tighten on small canvases */
+  #lab [class*="card"],
+  #lab [class*="panel"] {
+    padding: 22px;
+  }
+
+  /* Footer stacks: brand first, columns under it, legal line last */
+  .footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Header brand compacts so the toggle always has room */
+  .brand__mark {
+    height: 38px;
+  }
+
+  .brand__name {
+    font-size: 14px;
+  }
+
+  /* Mobile nav refinements */
+  .nav {
+    padding: 12px 16px;
+  }
+
+  .nav__link {
+    padding: 16px 16px;
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .nav__cta {
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  /* Ensure no horizontal overflow anywhere */
+  img,
+  video,
+  iframe,
+  svg,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .container,
+  .hero__inner,
+  .stats,
+  [class*="grid"],
+  [class*="split"],
+  [class*="layout"],
+  .section,
+  main,
+  header,
+  footer {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Table wrappers scroll instead of stretching */
+  [class*="table-wrap"],
+  [class*="table__wrap"],
+  .spec-table {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ---------- Small phones: <=480px ---------- */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(2.15rem, 10vw, 2.5rem);
+  }
+
+  .eyebrow {
+    letter-spacing: 0.1em;
+  }
+
+  .btn {
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat {
+    padding: 18px 16px 20px;
+  }
+
+  .stat dd {
+    font-size: 1.35rem;
+  }
+
+  .plate-inset {
+    width: 46%;
+    min-width: 120px;
+    padding: 8px;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+
+  .customer-card__name {
+    font-size: 15px;
+  }
+
+  .co-compare__card {
+    padding: 16px;
+  }
+
+  .problem-callout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Audit pass: splits, tables, footers (continuation) ---------- */
+@media (max-width: 1024px) {
+  /* Product, co-shrinkage and about splits stack whatever they are named */
+  #product [class*="__grid"],
+  #co-shrinkage [class*="__grid"],
+  #about [class*="__grid"],
+  #product [class*="layout"],
+  #co-shrinkage [class*="layout"],
+  #lab [class*="layout"],
+  #about [class*="layout"] {
+    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+  }
+
+  /* Any other two-column grid directly inside a section stacks on tablet.
+     Card grids (class names containing "-grid") keep their two columns. */
+  .section .container > :not([class*="-grid"]):not([class*="__grid"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Flex rows wrap instead of squeezing their children */
+  [class*="__row"],
+  [class*="-row"],
+  footer .container {
+    flex-wrap: wrap;
+  }
+
+  /* Footer columns: two across on tablet, whatever the wrapper is called */
+  footer [class*="inner"],
+  footer [class*="-grid"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Wide tables scroll inside their wrapper instead of stretching the page */
+  [class*="table-wrap"],
+  [class*="table__wrap"] {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Grid and flex children can always shrink below their content size */
+  [class*="grid"] > *,
+  [class*="split"] > *,
+  [class*="layout"] > *,
+  [class*="row"] > * {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Footer columns stack in reading order */
+  footer [class*="inner"],
+  footer [class*="-grid"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Long words and values wrap inside cells and paragraphs */
+  p,
+  li,
+  td,
+  th,
+  dt,
+  dd,
+  summary {
+    overflow-wrap: break-word;
+  }
+
+  /* CTA buttons are full-width tap targets */
+  .cta-panel .btn,
+  [class*="cta"] .btn {
+    width: 100%;
+  }
+
+  /* Stats keep their compact two-column rhythm on phones (asserted last) */
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
